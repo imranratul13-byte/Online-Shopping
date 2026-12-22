@@ -1,0 +1,651 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopZone - Online Shopping</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #e8edf2;
+            color: #222;
+        }
+
+        /* Header */
+        .header {
+            background: #131921;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 15px 4%;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ffb84d;
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        .location {
+            font-size: 12px;
+        }
+
+        .location strong {
+            display: block;
+            font-size: 14px;
+        }
+
+        .search {
+            display: flex;
+            flex: 1;
+            min-width: 220px;
+            max-width: 650px;
+            height: 42px;
+        }
+
+        .search input {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .search button {
+            background: #febd69;
+            border: none;
+            padding: 0 20px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .account {
+            font-size: 12px;
+        }
+
+        .account strong {
+            display: block;
+            font-size: 14px;
+        }
+
+        .cart {
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: #232f3e;
+            display: flex;
+            gap: 25px;
+            padding: 13px 4%;
+            flex-wrap: wrap;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .navbar a:hover {
+            color: #febd69;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 350px;
+            background:
+                linear-gradient(90deg, rgba(0,0,0,.75), rgba(0,0,0,.1)),
+                url("https://images.unsplash.com/photo-1607082349566-187342175e2f?w=1600")
+                center/cover;
+            display: flex;
+            align-items: center;
+            padding: 50px 7%;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 520px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 55px);
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .hero a {
+            display: inline-block;
+            background: #febd69;
+            color: #222;
+            padding: 13px 28px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .hero a:hover {
+            background: #ff9900;
+            transform: translateY(-3px);
+        }
+
+        /* Main Content */
+        .container {
+            width: 92%;
+            max-width: 1400px;
+            margin: 30px auto;
+        }
+
+        .section-title {
+            font-size: 26px;
+            margin-bottom: 20px;
+        }
+
+        /* Categories */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .category-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            transition: .3s;
+            box-shadow: 0 3px 12px rgba(0,0,0,.06);
+        }
+
+        .category-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 8px 20px rgba(0,0,0,.12);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .category-card h3 {
+            margin-top: 15px;
+        }
+
+        .category-card a {
+            display: inline-block;
+            margin-top: 10px;
+            color: #007185;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        /* Products */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            padding: 18px;
+            transition: .3s;
+            box-shadow: 0 3px 12px rgba(0,0,0,.06);
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 20px rgba(0,0,0,.12);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 210px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .product-card h3 {
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .rating {
+            color: #f5a623;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            color: #b12704;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .old-price {
+            color: #777;
+            text-decoration: line-through;
+            font-size: 13px;
+            margin-left: 5px;
+        }
+
+        .product-card button {
+            background: #ffd814;
+            border: none;
+            width: 100%;
+            padding: 11px;
+            border-radius: 20px;
+            margin-top: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .product-card button:hover {
+            background: #f7ca00;
+        }
+
+        /* Promotional Banner */
+        .offer {
+            background: linear-gradient(120deg, #162d46, #087e8b);
+            color: white;
+            padding: 45px 25px;
+            text-align: center;
+            border-radius: 10px;
+            margin: 40px 0;
+        }
+
+        .offer h2 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .offer p {
+            margin-bottom: 20px;
+        }
+
+        .offer a {
+            display: inline-block;
+            background: #febd69;
+            padding: 12px 25px;
+            color: #222;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background: #131a22;
+            color: white;
+            margin-top: 50px;
+        }
+
+        .back-top {
+            display: block;
+            text-align: center;
+            background: #37475a;
+            color: white;
+            text-decoration: none;
+            padding: 17px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            padding: 45px 7%;
+        }
+
+        .footer-content h3 {
+            margin-bottom: 18px;
+        }
+
+        .footer-content a {
+            display: block;
+            color: #ddd;
+            text-decoration: none;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .footer-content a:hover {
+            text-decoration: underline;
+        }
+
+        .copyright {
+            border-top: 1px solid #444;
+            text-align: center;
+            padding: 22px;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .category-grid,
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 550px) {
+            .header {
+                gap: 14px;
+            }
+
+            .search {
+                order: 5;
+                flex-basis: 100%;
+                max-width: none;
+            }
+
+            .navbar {
+                gap: 15px;
+            }
+
+            .hero {
+                min-height: 300px;
+                padding: 35px 6%;
+            }
+
+            .category-grid,
+            .products {
+                grid-template-columns: 1fr;
+            }
+
+            .category-card img {
+                height: 220px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                padding: 30px 5%;
+                gap: 20px;
+            }
+
+            .section-title {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header" id="top">
+
+        <div class="logo">Shop<span>Zone</span></div>
+
+        <div class="location">
+            Deliver to
+            <strong>Bangladesh</strong>
+        </div>
+
+        <form class="search" action="#" method="get">
+            <input type="search" name="search"
+                   placeholder="Search products, brands and more...">
+            <button type="submit">⌕</button>
+        </form>
+
+        <div class="account">
+            Hello, Sign in
+            <strong>Account & Lists</strong>
+        </div>
+
+        <div class="cart">🛒 Cart</div>
+
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="#top">☰ All</a>
+        <a href="#categories">Categories</a>
+        <a href="#products">Today's Deals</a>
+        <a href="#products">Electronics</a>
+        <a href="#products">Fashion</a>
+        <a href="#products">Home & Kitchen</a>
+        <a href="#footer">Customer Service</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Discover Your Next Favorite Thing</h1>
+
+            <p>
+                Explore amazing products, exclusive deals and
+                everyday essentials. Shop smarter and enjoy
+                an amazing shopping experience.
+            </p>
+
+            <a href="#products">Explore Products</a>
+        </div>
+    </section>
+
+    <main class="container">
+
+        <!-- Categories -->
+        <section id="categories">
+            <h2 class="section-title">Explore Our Categories</h2>
+
+            <div class="category-grid">
+
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=500"
+                         alt="Electronics">
+                    <h3>Electronics</h3>
+                    <a href="#products">Explore More →</a>
+                </div>
+
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500"
+                         alt="Fashion">
+                    <h3>Fashion</h3>
+                    <a href="#products">Explore More →</a>
+                </div>
+
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500"
+                         alt="Furniture">
+                    <h3>Home & Living</h3>
+                    <a href="#products">Explore More →</a>
+                </div>
+
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
+                         alt="Shoes">
+                    <h3>Shoes</h3>
+                    <a href="#products">Explore More →</a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Products -->
+        <section id="products">
+
+            <h2 class="section-title">Trending Products</h2>
+
+            <div class="products">
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"
+                         alt="Headphones">
+
+                    <h3>Premium Wireless Headphones</h3>
+                    <div class="rating">★★★★★</div>
+                    <div class="price">৳ 2,500
+                        <span class="old-price">৳ 3,200</span>
+                    </div>
+                    <button type="button">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
+                         alt="Watch">
+
+                    <h3>Classic Smart Watch</h3>
+                    <div class="rating">★★★★★</div>
+                    <div class="price">৳ 3,500
+                        <span class="old-price">৳ 4,500</span>
+                    </div>
+                    <button type="button">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=500"
+                         alt="Camera">
+
+                    <h3>Digital Photography Camera</h3>
+                    <div class="rating">★★★★☆</div>
+                    <div class="price">৳ 8,500
+                        <span class="old-price">৳ 10,000</span>
+                    </div>
+                    <button type="button">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
+                         alt="Sneakers">
+
+                    <h3>Modern Sports Sneakers</h3>
+                    <div class="rating">★★★★★</div>
+                    <div class="price">৳ 2,000
+                        <span class="old-price">৳ 2,800</span>
+                    </div>
+                    <button type="button">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=500"
+                         alt="Earbuds">
+
+                    <h3>Wireless Bluetooth Earbuds</h3>
+                    <div class="rating">★★★★☆</div>
+                    <div class="price">৳ 1,500</div>
+                    <button type="button">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=500"
+                         alt="Fashion">
+
+                    <h3>Premium Casual Fashion</h3>
+                    <div class="rating">★★★★★</div>
+                    <div class="price">৳ 1,800</div>
+                    <button type="button">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1503602642458-232111445657?w=500"
+                         alt="Chair">
+
+                    <h3>Modern Home Furniture</h3>
+                    <div class="rating">★★★★☆</div>
+                    <div class="price">৳ 5,500</div>
+                    <button type="button">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=500"
+                         alt="Headset">
+
+                    <h3>Professional Gaming Headset</h3>
+                    <div class="rating">★★★★★</div>
+                    <div class="price">৳ 2,900</div>
+                    <button type="button">Add to Cart</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Special Offer -->
+        <section class="offer">
+            <h2>Special Shopping Festival!</h2>
+            <p>Discover amazing deals and upgrade your lifestyle today.</p>
+            <a href="#products">Shop Now</a>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer">
+
+        <a href="#top" class="back-top">Back to Top ↑</a>
+
+        <div class="footer-content">
+
+            <div>
+                <h3>Get to Know Us</h3>
+                <a href="#footer">About Us</a>
+                <a href="#footer">Our Story</a>
+                <a href="#footer">Careers</a>
+                <a href="#footer">Contact Us</a>
+            </div>
+
+            <div>
+                <h3>Shopping</h3>
+                <a href="#products">Electronics</a>
+                <a href="#products">Fashion</a>
+                <a href="#products">Home Products</a>
+                <a href="#products">Accessories</a>
+            </div>
+
+            <div>
+                <h3>Customer Service</h3>
+                <a href="#footer">Help Center</a>
+                <a href="#footer">Your Account</a>
+                <a href="#footer">Returns</a>
+                <a href="#footer">Shipping Information</a>
+            </div>
+
+            <div>
+                <h3>Connect With Us</h3>
+                <a href="#footer">Facebook</a>
+                <a href="#footer">Instagram</a>
+                <a href="#footer">LinkedIn</a>
+                <a href="#footer">YouTube</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            <p>© 2026 ShopZone. All Rights Reserved.</p>
+            <p>Designed with HTML5 & CSS3</p>
+        </div>
+
+    </footer>
+
+</body>
+</html>
